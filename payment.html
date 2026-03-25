@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    width: 350px;
+    margin: 60px auto;
+    background: rgba(0,0,0,0.6);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 12px 20px;
+    background: #00c853;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #009624;
+}
+
+.summary {
+    margin-bottom: 15px;
+    color: #ddd;
+}
+
+.payment-method {
+    text-align: left;
+    margin: 10px 0;
+}
+.payment-method {
+    display: flex;
+    justify-content: space-around;
+    margin: 15px 0;
+}
+
+.payment-method label {
+    background: #222;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.payment-method input {
+    margin-right: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💳 Payment</h2>
+
+    <!-- ✅ Booking Summary -->
+    <div class="summary">
+        <p>🎬 Movie: <span id="movieName"></span></p>
+        <p>💺 Seats: <span id="seats"></span></p>
+        <p>💰 Amount: ₹<span id="amount">0</span></p>
+    </div>
+
+    <!-- ✅ Payment Method -->
+   <h3>Select Payment Method</h3>
+
+
+
+
+
+<div class="payment-method">
+    <label>
+        <input type="radio" name="pay" value="card" checked onclick="showMethod('card')"> Card
+    </label>
+
+    <label>
+        <input type="radio" name="pay" value="upi" onclick="showMethod('upi')"> UPI
+    </label>
+
+    <label>
+        <input type="radio" name="pay" value="net" onclick="showMethod('net')"> Net Banking
+    </label>
+</div>
+
+<!-- CARD -->
+<div id="cardBox">
+    <input type="text" placeholder="Card Number">
+    <input type="text" placeholder="Card Holder Name">
+    <input type="text" placeholder="Expiry Date (MM/YY)">
+    <input type="password" placeholder="CVV">
+</div>
+
+<!-- UPI -->
+<div id="upiBox" style="display:none;">
+    <input type="text" placeholder="Enter UPI ID (example@upi)">
+</div>
+
+<!-- NET BANKING -->
+<div id="netBox" style="display:none;">
+    <select>
+        <option>Select Bank</option>
+        <option>SBI</option>
+        <option>HDFC</option>
+        <option>ICICI</option>
+    </select>
+</div>
+
+    <!-- Extra Options -->
+    <select>
+        <option>Select Language</option>
+        <option>Tamil</option>
+        <option>English</option>
+        <option>Hindi</option>
+    </select>
+
+    <select>
+        <option>Select Payment Offer</option>
+        <option>10% Cashback</option>
+        <option>Flat ₹50 Discount</option>
+        <option>No Offer</option>
+    </select>
+
+    <button onclick="payNow()">Pay Now</button>
+</div>
+
+<script>
+let movie = localStorage.getItem("movieName") || "Not Selected";
+let seats = localStorage.getItem("seats") || 0;
+let amount = localStorage.getItem("totalAmount") || 0;
+
+document.getElementById("movieName").innerText = movie;
+document.getElementById("seats").innerText = seats;
+document.getElementById("amount").innerText = amount;
+
+function payNow(){
+    if(amount == 0){
+        alert("No booking found!");
+    } else {
+        let bookingId = "MOV" + Math.floor(Math.random() * 100000);
+        localStorage.setItem("bookingId", bookingId);
+
+        alert("Payment Successful ✅");
+        window.location.href = "success.html";
+    }
+}
+</script>
+<script>
+function showMethod(type){
+    document.getElementById("cardBox").style.display = "none";
+    document.getElementById("upiBox").style.display = "none";
+    document.getElementById("netBox").style.display = "none";
+
+    if(type === "card"){
+        document.getElementById("cardBox").style.display = "block";
+    }
+    else if(type === "upi"){
+        document.getElementById("upiBox").style.display = "block";
+    }
+    else{
+        document.getElementById("netBox").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

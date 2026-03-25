@@ -1,0 +1,81 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Ticket</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #000428, #004e92);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.ticket {
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.info {
+    margin: 10px 0;
+}
+
+.qr {
+    margin-top: 15px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ff9800;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ticket">
+    <h2>🎬 Movie Ticket</h2>
+
+    <div class="info">Movie: <span id="movie"></span></div>
+    <div class="info">Seats: Selected</div>
+    <div class="info">Amount: ₹<span id="amount"></span></div>
+
+    <div class="qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=MovieTicket">
+    </div>
+
+    <button onclick="goHome()">Go Home</button>
+</div>
+
+<script>
+document.getElementById("amount").innerText = localStorage.getItem("totalAmount") || 0;
+document.getElementById("movie").innerText = localStorage.getItem("movieName") || "Leo";
+
+function goHome(){
+    localStorage.clear();
+    window.location.href = "index.html";
+    document.getElementById("movie").innerText = localStorage.getItem("movieName");
+}
+</script>
+
+</body>
+</html>

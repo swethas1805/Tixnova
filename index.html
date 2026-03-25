@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Booking - Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>🎬 Movie Booking</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="booking.html">Book Tickets</a>
+</nav>
+<button onclick="toggleDark()">🌙</button>
+</header>
+
+<section class="movies">
+
+<div class="card">
+    <img src="assets/images/thala.jpg">
+    <h3>Good bad ugly</h3>
+    <p>Price: ₹150</p>
+    <a href="https://youtu.be/bJbZAXbF3Xo" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Good bad ugly',150)">Book Now</a>
+</div>
+
+<div class="card">
+    <img src="assets/images/arasan.jpeg">
+    <h3>Arasan</h3>
+    <p>Price: ₹180</p>
+    <a href="https://youtu.be/BlcaF4EvKTo" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Arasan' ,180)">Book Now</a>
+
+    
+</div>
+
+<div class="card">
+    <img src="assets/images/dn.jpeg">
+    <h3>Dhuruva natchathiram</h3>
+    <p>Price: ₹200</p>
+    <a href="https://youtu.be/udAlOSn4yFo" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Dhuruva natchathiram' ,200)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/lik.jpeg">
+    <h3>Lik</h3>
+    <p>Price: ₹170</p>
+    <a href="https://youtu.be/TnupaGUj1R8" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Lik' ,170)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/king.jpg">
+    <h3>King</h3>
+    <p>Price: ₹160</p>
+    <a href="https://youtu.be/M3mfut2RdHk" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('King' ,160)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/para.jpeg">
+    <h3>Paradise</h3>
+    <p>Price: ₹190</p>
+    <a href="https://youtu.be/r2Yf6LLewuc" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Paradise' ,190)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/jana.jpeg">
+    <h3>Jananayagan</h3>
+    <p>Price: ₹170</p>
+    <a href="https://youtu.be/fJaAYcERf3Y" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Jananayagan' ,170)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/varanasi.jpg">
+    <h3>Varanasi</h3>
+    <p>Price: ₹160</p>
+    <a href="https://youtu.be/xIQhNrvLn7I" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Varanasi' ,160)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/rk.jpeg">
+    <h3>KH&RK</h3>
+    <p>Price: ₹190</p>
+    <a href="https://youtu.be/TROFVicWrTE" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('KH&RK' ,190)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/veera.jpg">
+    <h3>Veera dheera sooran</h3>
+    <p>Price: ₹170</p>
+    <a href="https://youtu.be/vHPae4sZbu8" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Veera dheera sooran',170)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/kelavi.jpg">
+    <h3>Thaai kizhavi</h3>
+    <p>Price: ₹160</p>
+    <a href="https://youtu.be/BCQwSlYlEe8" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Thaai kizhavi' ,160)">Book Now</a>
+
+</div>
+
+<div class="card">
+    <img src="assets/images/peddi.jpg">
+    <h3>Peddi</h3>
+    <p>Price: ₹190</p>
+    <a href="https://youtu.be/2y_DH5gIrCU" target="_blank">▶ Watch Trailer</a>
+    <a href="booking.html" onclick="selectMovie('Peddi' ,190)">Book Now</a>
+    
+</div>
+<script>
+function selectMovie(name, price){
+    localStorage.setItem("movieName", name);
+    localStorage.setItem("price", price);
+}
+</script>
+
+<script>
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</section>
+</div>
+</section>
+</body>
+</html>
+
+

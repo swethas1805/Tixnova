@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Tickets</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.seat-container {
+    display: grid;
+    grid-template-columns: repeat(6, 60px);
+    gap: 15px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.seat {
+    width: 60px;
+    height: 60px;
+    background: #444;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seat:hover {
+    background: #666;
+}
+
+.seat.selected {
+    background: #00c853;
+}
+
+.seat.booked {
+    background: red;
+    cursor: not-allowed;
+}
+
+.info {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    background: #ff9800;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e68900;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎬 Select Your Seats</h2>
+
+    <div class="seat-container" id="seats"></div>
+
+    <div class="info">
+        <p>🎟️ Ticket Price: ₹150</p>
+        <p>Total: ₹<span id="total">0</span></p>
+    </div>
+
+    <button onclick="goPayment()">Proceed to Payment</button>
+</div>
+
+<script>
+const seatContainer = document.getElementById("seats");
+const totalDisplay = document.getElementById("total");
+
+let ticketPrice = 150;
+let total = 0;
+let selectedSeats = 0;
+
+// 🔥 Get movie from previous page (or default)
+let movie = localStorage.getItem("movieName");
+localStorage.setItem("movieName", movie);
+
+// create seats
+for(let i=0;i<36;i++){
+    let seat = document.createElement("div");
+    seat.classList.add("seat");
+
+    // random booked seats
+    if(Math.random() < 0.2){
+        seat.classList.add("booked");
+    }
+
+    seat.addEventListener("click", () => {
+        if(seat.classList.contains("booked")) return;
+
+        seat.classList.toggle("selected");
+
+        if(seat.classList.contains("selected")){
+            selectedSeats++;          // ✅ count increase
+            total += ticketPrice;
+        } else {
+            selectedSeats--;          // ✅ count decrease
+            total -= ticketPrice;
+        }
+
+        totalDisplay.innerText = total;
+    });
+
+    seatContainer.appendChild(seat);
+}
+
+function goPayment(){
+    if(total === 0){
+        alert("Please select seats!");
+    } else {
+        // ✅ Save all data
+        localStorage.setItem("totalAmount", total);
+        localStorage.setItem("seats", selectedSeats);  // 🔥 important
+        localStorage.setItem("movieName", movie);
+
+        window.location.href = "payment.html";
+    }
+}
+</script>
+
+</body>
+</html>
+

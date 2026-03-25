@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Success</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 15px;
+    width: 350px;
+}
+
+.success-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    color: #ddd;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #ff9800;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #e68900;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="success-icon">✅</div>
+
+    <h2>Payment Successful!</h2>
+    <p>Your movie ticket has been booked successfully 🎬</p>
+
+    <p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+
+    <button onclick="goHome()">Get ticket</button>
+</div>
+
+<script>
+// generate random booking id
+let bookingId = "MOV" + Math.floor(Math.random() * 100000);
+document.getElementById("bookingId").innerText = bookingId;
+
+function goHome(){
+    window.location.href = "ticket.html";
+}
+</script>
+
+</body>
+</html>
